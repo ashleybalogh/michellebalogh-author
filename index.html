@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michelle Balogh · Creepy sweet stories</title>
+<meta name="description" content="Michelle Balogh writes creepy sweet stories. Horror with a soft heart.">
+<!-- Draft preview: remove this line when the site goes live on michellebalogh.com -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{
+  --ink:#121013; --ink-2:#1B171C; --line:#3A3238; --line-2:#6B5F58;
+  --text:#F3EBDD; --muted:#CFC5B8; --faint:#A39A90;
+  --gold:#D9B45F; --gold-hi:#F0D48A; --blush:#E8B4BC;
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --sans:'Jost', system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--sans);font-weight:300;font-size:18px;line-height:1.6}
+a{color:var(--gold)} a:hover{color:var(--gold-hi)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:32px;padding-right:32px}
+.eyebrow{margin:0;font-size:14px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
+h2{font-size:clamp(40px,5vw,52px);line-height:1.05}
+.muted{color:var(--muted)}
+.btn{display:inline-block;padding:16px 30px;font-weight:500;font-size:15px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border-radius:2px}
+.btn-solid{background:var(--gold);color:var(--ink)} .btn-solid:hover{background:var(--gold-hi);color:var(--ink)}
+.btn-line{border:1px solid var(--gold);padding:15px 30px}
+.band{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.split{display:flex;flex-wrap:wrap;gap:64px;align-items:center}
+.split > .side{flex:1 1 260px;max-width:340px}
+.split > .main{flex:999 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.small-caps{font-size:14px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
+
+/* header */
+header .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.wordmark{font-family:var(--serif);font-size:26px;font-weight:500;letter-spacing:.04em;color:var(--text);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:28px}
+nav a{padding:12px 0}
+
+/* hero */
+.hero{padding-top:64px;padding-bottom:104px;display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center}
+.hero h1{font-style:italic;font-size:clamp(56px,9vw,120px);line-height:1}
+.hero p.lede{margin:0;max-width:560px;font-size:21px}
+.moth{width:192px;height:auto}
+
+/* start here */
+.cover{aspect-ratio:2/3;background:var(--blush);color:#2A1218;display:flex;flex-direction:column;justify-content:space-between;padding:32px;border-radius:2px}
+.cover .kicker{font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+.cover .title{font-family:var(--serif);font-style:italic;font-weight:500;font-size:56px;line-height:.95}
+.cover .by{font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+
+/* books */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px}
+.card{border:1px solid var(--line);padding:40px;display:flex;flex-direction:column;gap:16px;border-radius:2px}
+.card h3{font-style:italic;font-weight:500;font-size:38px;line-height:1.1}
+.card p{margin:0}
+.card .more{margin-top:auto;padding-top:12px;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+.tag{align-self:flex-start;font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:5px 12px;border:1px solid var(--line-2);border-radius:2px}
+.tag.hot{background:var(--blush);color:var(--ink);border-color:var(--blush)}
+
+/* published list */
+.stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));column-gap:56px;margin:0;padding:0;list-style:none}
+.stories a{display:flex;flex-direction:column;gap:2px;padding:18px 0;border-top:1px solid var(--line);text-decoration:none}
+.stories .t{font-family:var(--serif);font-style:italic;font-weight:500;font-size:27px;line-height:1.2;color:var(--text)}
+.stories a:hover .t{color:var(--gold-hi)}
+.stories .v{font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+
+/* about */
+.photo{aspect-ratio:4/5;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--muted);font-size:14px;letter-spacing:.16em;text-transform:uppercase;border-radius:2px}
+
+/* contact */
+footer .wrap{padding-top:96px;padding-bottom:72px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+footer h2{font-style:italic}
+.mail{font-family:var(--serif);font-size:30px;padding:8px 0}
+.socials{display:flex;flex-wrap:wrap;justify-content:center;gap:32px;margin-top:8px}
+.socials a{padding:12px 0}
+.fine{margin:40px 0 0;font-size:13px;letter-spacing:.12em;color:var(--faint)}
+
+section{scroll-margin-top:16px}
+.pad{padding-top:104px;padding-bottom:104px}
+.pad-band{padding-top:88px;padding-bottom:88px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="wordmark" href="#top">Michelle Balogh</a>
+    <nav aria-label="Main">
+      <a class="small-caps" href="#start">Start here</a>
+      <a class="small-caps" href="#books">Books</a>
+      <a class="small-caps" href="#published">Stories</a>
+      <a class="small-caps" href="#about">About</a>
+      <a class="small-caps" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="top" class="wrap hero">
+  <!-- Death's-head hawkmoth -->
+  <svg class="moth" aria-hidden="true" viewBox="0 0 160 120" fill="none" stroke="#D9B45F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 38 C50 22 24 12 4 14 C8 34 30 52 56 56 C62 56 68 52 70 48"/>
+    <path d="M90 38 C110 22 136 12 156 14 C152 34 130 52 104 56 C98 56 92 52 90 48"/>
+    <path d="M68 42 C50 34 30 26 12 20 M66 48 C52 46 38 42 24 34"/>
+    <path d="M92 42 C110 34 130 26 148 20 M94 48 C108 46 122 42 136 34"/>
+    <path d="M68 54 C52 56 36 64 30 80 C42 88 60 82 70 66"/>
+    <path d="M92 54 C108 56 124 64 130 80 C118 88 100 82 90 66"/>
+    <path d="M66 60 C54 64 44 70 38 78 M94 60 C106 64 116 70 122 78"/>
+    <circle cx="80" cy="25" r="5"/>
+    <path d="M77 21 C72 12 66 8 60 8 M83 21 C88 12 94 8 100 8"/>
+    <ellipse cx="80" cy="42" rx="11" ry="13"/>
+    <path d="M70 52 C68 72 74 98 80 106 C86 98 92 72 90 52"/>
+    <path d="M71 64 L89 64 M72 74 L88 74 M74 84 L86 84 M77 94 L83 94"/>
+    <path d="M80 33 C75 33 72.5 36.5 72.5 40 C72.5 43 74 44.5 75.5 45.5 L75.5 49 L84.5 49 L84.5 45.5 C86 44.5 87.5 43 87.5 40 C87.5 36.5 85 33 80 33 Z" fill="#D9B45F" stroke="none"/>
+    <circle cx="77.2" cy="40.5" r="1.9" fill="#121013" stroke="none"/>
+    <circle cx="82.8" cy="40.5" r="1.9" fill="#121013" stroke="none"/>
+    <path d="M78 49 L78 46.5 M80 49 L80 46.5 M82 49 L82 46.5" stroke="#121013" stroke-width="0.8"/>
+  </svg>
+  <p class="eyebrow" style="letter-spacing:.32em">Michelle Balogh</p>
+  <h1>Creepy sweet stories.</h1>
+  <p class="lede muted">Horror with a soft heart. The kind of story that holds your hand, and then doesn't let go.</p>
+  <a class="btn btn-solid" href="#start" style="margin-top:12px">Start reading</a>
+</section>
+
+<section id="start" class="band">
+  <div class="wrap pad-band split">
+    <div class="side cover" aria-hidden="true">
+      <span class="kicker">A short story</span>
+      <span class="title">Maneater</span>
+      <span class="by">Michelle Balogh</span>
+    </div>
+    <div class="main">
+      <p class="eyebrow">Start here</p>
+      <h2>Meet Maneater</h2>
+      <p class="muted" style="margin:0;max-width:540px">[ONE OR TWO SENTENCES ABOUT MANEATER. Tease the premise and stop before the turn.] Published by Eleventh Hour Literary and free to read.</p>
+      <p class="muted" style="margin:0;max-width:540px">Then join the letter on Substack for new stories, book news, and the occasional strange and lovely thing.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:8px">
+        <a class="btn btn-solid" href="https://eleventhhourliterary.org/maneater-2/">Read Maneater</a>
+        <a class="btn btn-line" href="https://michellebaloghauthor.substack.com/">Join the letter</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="books" class="wrap pad" style="display:flex;flex-direction:column;gap:56px">
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <p class="eyebrow">Books and stories</p>
+    <h2>What to read</h2>
+  </div>
+  <div class="cards">
+    <article class="card">
+      <span class="tag hot">Coming [SEASON, YEAR]</span>
+      <h3>[COLLECTION TITLE]</h3>
+      <p class="muted">A collection of creepy sweet short stories. [TWO SENTENCES ON WHAT TIES THEM TOGETHER.]</p>
+      <a class="more" href="https://michellebaloghauthor.substack.com/">Get told when it's out</a>
+    </article>
+    <article class="card">
+      <span class="tag">Out now</span>
+      <h3>Killer Sun</h3>
+      <p class="muted">A short story, published in Gaslamp Pulp. [ONE-SENTENCE TEASE.]</p>
+      <a class="more" href="https://www.amazon.com/dp/B0HNYL3SZD">Buy on Amazon</a>
+    </article>
+    <article class="card">
+      <span class="tag">In the works</span>
+      <h3>A novel</h3>
+      <p class="muted">A [GENRE] novel, complete. Rights and representation inquiries are welcome.</p>
+      <a class="more" href="#contact">Get in touch</a>
+    </article>
+  </div>
+</section>
+
+<section id="published" class="wrap" style="padding-bottom:104px;display:flex;flex-direction:column;gap:40px">
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <p class="eyebrow">Published stories</p>
+    <h2>Out in the world</h2>
+  </div>
+  <ul class="stories">
+    <li><a href="https://eleventhhourliterary.org/maneater-2/"><span class="t">Maneater</span><span class="v">Eleventh Hour Literary</span></a></li>
+    <li><a href="https://www.amazon.com/dp/B0HNYL3SZD"><span class="t">Killer Sun</span><span class="v">Gaslamp Pulp</span></a></li>
+    <li><a href="https://thecrosstimbers.net"><span class="t">Evermore</span><span class="v">Tales from the Crosstimbers</span></a></li>
+    <li><a href="https://www.bloodmoonrisinghorrormagazine.com/bmr-issue-preview"><span class="t">The Truth About the Tooth Fairy</span><span class="v">Blood Moon Rising Magazine, Issue 103</span></a></li>
+    <li><a href="https://www.sfwp.com/quarterly/epiphany"><span class="t">Epiphany</span><span class="v">Santa Fe Writers Project</span></a></li>
+    <li><a href="https://thebookendsreview.com/2026/03/20/the-pickleballers"><span class="t">The Pickleballers</span><span class="v">The Bookends Review</span></a></li>
+    <li><a href="https://spillwords.com/welcome-home-simon"><span class="t">Welcome Home, Simon</span><span class="v">Spillwords</span></a></li>
+    <li><a href="https://spillwords.com/ghost-land"><span class="t">Ghost Land</span><span class="v">Spillwords</span></a></li>
+    <li><a href="https://100footcrow.com/cruising-altitude"><span class="t">Cruising Altitude</span><span class="v">100-Foot Crow</span></a></li>
+    <li><a href="https://cosmicdouble.com/2025/09/13/skeleton-bones"><span class="t">Skeleton Bones</span><span class="v">Cosmic Double</span></a></li>
+    <li><a href="https://open.substack.com/pub/rootsmoke/p/michelle-balogh"><span class="t">Psithurism</span><span class="v">Root Smoke</span></a></li>
+    <li><a href="https://emeraldcityghosts.substack.com/p/interlude-consequences-of-an-indiscriminate"><span class="t">Consequences of an Indiscriminate Curse</span><span class="v">Emerald City Ghosts</span></a></li>
+    <li><a href="https://open.substack.com/pub/micromancemagazine/p/these-are-the-mornings-i-dreamed"><span class="t">These Are the Mornings I Dreamed Of</span><span class="v">Micromance Magazine</span></a></li>
+    <li><a href="https://a.co/d/26f3JyQ"><span class="t">Between the Shelves</span><span class="v">Lipstick and Gunpowder</span></a></li>
+    <li><a href="https://www.amazon.com/dp/B0H5PLPVCC"><span class="t">The Fear Dealer</span><span class="v">Dragon Soul Press anthology</span></a></li>
+    <li><a href="https://a.co/d/02gthn1M"><span class="t">Saltwater and Ash, Vol. 1</span><span class="v">Paramythromantasy anthology</span></a></li>
+  </ul>
+</section>
+
+<section id="about" class="band">
+  <div class="wrap pad-band split">
+    <div class="side photo">[Author photo]</div>
+    <div class="main">
+      <p class="eyebrow">About</p>
+      <h2>Hello, I'm Michelle</h2>
+      <p class="muted" style="margin:0;max-width:580px">Michelle Balogh writes creepy sweet stories from New Mexico. Her short fiction has appeared in Gaslamp Pulp, Blood Moon Rising Magazine, Spillwords, the Santa Fe Writers Project Quarterly, and elsewhere.</p>
+      <p class="muted" style="margin:0;max-width:580px">[TWO OR THREE MORE SENTENCES IN HER VOICE: what draws her to the dark and the tender, what she loves, one detail only she would write.]</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Say hello</h2>
+    <p class="muted" style="margin:0;max-width:520px">For rights, representation, interviews, or just to tell her which story kept you up.</p>
+    <a class="mail" href="mailto:hello@michellebalogh.com">hello@michellebalogh.com</a>
+    <div class="socials">
+      <a class="small-caps" href="https://michellebaloghauthor.substack.com/">Substack</a>
+      <a class="small-caps" href="#contact">[Instagram]</a>
+      <a class="small-caps" href="#contact">[Amazon author page]</a>
+    </div>
+    <p class="fine">© 2026 Michelle Balogh · michellebalogh.com</p>
+  </div>
+</footer>
+
+</body>
+</html>
