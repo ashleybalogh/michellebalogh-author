@@ -56,6 +56,13 @@ nav a{padding:12px 0}
 .cover .kicker{font-size:12px;letter-spacing:.24em;text-transform:uppercase}
 .cover .title{font-family:var(--serif);font-style:italic;font-weight:500;font-size:56px;line-height:.95}
 .cover .by{font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.cover .cover-foot{display:flex;flex-direction:column;gap:14px}
+.cover.photo-cover{position:relative;overflow:hidden;background:#1A1416 url(assets/maneater-cover.webp) 64% 50%/cover no-repeat;color:var(--text);box-shadow:inset 7px 0 0 rgba(0,0,0,.4),inset 10px 0 6px -4px rgba(255,255,255,.12),0 20px 44px rgba(0,0,0,.6)}
+.cover.photo-cover::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,16,19,.82) 0%,rgba(18,16,19,.05) 26%,rgba(18,16,19,.05) 50%,rgba(18,16,19,.94) 100%)}
+.cover.photo-cover > *{position:relative}
+.cover.photo-cover .kicker,.cover.photo-cover .by{color:var(--gold)}
+.cover.photo-cover .title{color:var(--text)}
+.credit{margin:12px 0 0;font-size:12px;letter-spacing:.04em;color:var(--faint)}
 
 /* books */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px}
@@ -146,10 +153,15 @@ section{scroll-margin-top:16px}
 
 <section id="start" class="band">
   <div class="wrap pad-band split">
-    <div class="side cover" aria-hidden="true">
-      <span class="kicker">A short story</span>
-      <span class="title">Maneater</span>
-      <span class="by">Michelle Balogh</span>
+    <div class="side">
+      <div class="cover photo-cover" aria-hidden="true">
+        <span class="kicker">A short story</span>
+        <span class="cover-foot">
+          <span class="title">Maneater</span>
+          <span class="by">Michelle Balogh</span>
+        </span>
+      </div>
+      <p class="credit">Cover photo: Ata Ebem / Pexels</p>
     </div>
     <div class="main">
       <p class="eyebrow">Start here</p>
@@ -187,7 +199,7 @@ section{scroll-margin-top:16px}
     <article class="card">
       <span class="tag">In the works</span>
       <h3>A novel</h3>
-      <p class="muted">A novel, complete. Rights and representation inquiries are welcome.</p>
+      <p class="muted">A horror novel, complete. Rights and representation inquiries are welcome.</p>
       <a class="more" href="#contact">Get in touch</a>
     </article>
   </div>
