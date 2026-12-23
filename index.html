@@ -87,7 +87,7 @@ nav a{padding:12px 0}
 
 /* published list: a book's contents page */
 .contents{list-style:none;margin:0;padding:0;max-width:860px}
-.contents a{display:flex;align-items:baseline;gap:16px;padding:11px 0;text-decoration:none}
+.contents a,.contents .nolink{display:flex;align-items:baseline;gap:16px;padding:11px 0;text-decoration:none}
 .contents .t{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(22px,2.3vw,27px);line-height:1.25;color:var(--text)}
 .contents .dots{flex:1 1 40px;min-width:40px;border-bottom:1px dotted var(--line-2);transform:translateY(-7px)}
 .contents .v{font-size:16px;color:var(--faint);text-align:right}
@@ -95,7 +95,7 @@ nav a{padding:12px 0}
 .contents a:hover .v{color:var(--muted)}
 .contents a:hover .dots{border-bottom-color:var(--gold)}
 @media (max-width:640px){
-  .contents a{flex-direction:column;gap:2px}
+  .contents a,.contents .nolink{flex-direction:column;gap:2px}
   .contents .dots{display:none}
   .contents .v{text-align:left}
 }
@@ -214,14 +214,15 @@ section{scroll-margin-top:16px}
     <p class="subtitle">Stories of Hunger, Haunting, and Women Who Refuse to Disappear</p>
     <p class="muted">Creepy sweet short stories about being seen and what survives us. Ghosts who still set the table, witches who won't be cured, and the people who can't let them go.</p>
   </div>
-  <p class="novel">Also finished: a horror novel. <a href="#contact">Rights and representation inquiries are welcome.</a></p>
+  <p class="novel">In progress: a horror novel. <a href="#contact">Agents and editors are welcome to say hello.</a></p>
 </section>
 
 <div class="inside">
 <section id="published" class="wrap pad" style="display:flex;flex-direction:column;gap:32px">
   <h2>Out in the world</h2>
-  <ul class="contents">
+  <ul class="contents" id="story-list">
     <li><a href="https://eleventhhourliterary.org/maneater-2/"><span class="t">Maneater</span><span class="dots" aria-hidden="true"></span><span class="v">Eleventh Hour Literary</span></a></li>
+    <li><a href="https://horrortree.com/trembling-with-fear-12-06-26"><span class="t">Swamp Queen</span><span class="dots" aria-hidden="true"></span><span class="v">Trembling With Fear, Horror Tree</span></a></li>
     <li><a href="https://www.sfwp.com/quarterly/epiphany"><span class="t">Epiphany</span><span class="dots" aria-hidden="true"></span><span class="v">Santa Fe Writers Project</span></a></li>
     <li><a href="https://thebookendsreview.com/2026/03/20/the-pickleballers"><span class="t">The Pickleballers</span><span class="dots" aria-hidden="true"></span><span class="v">The Bookends Review</span></a></li>
     <li><a href="https://spillwords.com/welcome-home-simon"><span class="t">Welcome Home, Simon</span><span class="dots" aria-hidden="true"></span><span class="v">Spillwords</span></a></li>
@@ -235,8 +236,8 @@ section{scroll-margin-top:16px}
     <li><a href="https://thecrosstimbers.net"><span class="t">Evermore</span><span class="dots" aria-hidden="true"></span><span class="v">Tales from the Crosstimbers</span></a></li>
     <li><a href="https://www.bloodmoonrisinghorrormagazine.com/bmr-issue-preview"><span class="t">The Truth About the Tooth Fairy</span><span class="dots" aria-hidden="true"></span><span class="v">Blood Moon Rising Magazine, Issue 103</span></a></li>
     <li><a href="https://a.co/d/26f3JyQ"><span class="t">Between the Shelves</span><span class="dots" aria-hidden="true"></span><span class="v">Lipstick and Gunpowder</span></a></li>
-    <li><a href="https://www.amazon.com/dp/B0H5PLPVCC"><span class="t">The Fear Dealer</span><span class="dots" aria-hidden="true"></span><span class="v">Dragon Soul Press anthology</span></a></li>
-    <li><a href="https://a.co/d/02gthn1M"><span class="t">Saltwater and Ash, Vol. 1</span><span class="dots" aria-hidden="true"></span><span class="v">Paramythromantasy anthology</span></a></li>
+    <li><a href="https://www.amazon.com/dp/B0H5PLPVCC"><span class="t">A story in The Fear Dealer</span><span class="dots" aria-hidden="true"></span><span class="v">Dragon Soul Press anthology</span></a></li>
+    <li><a href="https://a.co/d/02gthn1M"><span class="t">A story in Saltwater and Ash, Vol. 1</span><span class="dots" aria-hidden="true"></span><span class="v">Paramythromantasy anthology</span></a></li>
   </ul>
 </section>
 
@@ -281,6 +282,60 @@ section{scroll-margin-top:16px}
     <p class="fine">© 2026 Michelle Balogh</p>
   </div>
 </footer>
+
+<script>
+/* Story list from Michelle's Google Sheet.
+   Columns, in order: Story title | Where it was published | Link. Row 1 is headings.
+   Share the sheet as "Anyone with the link: Viewer", then paste its ID below
+   (the long part of its address between /d/ and /edit).
+   With no ID, or if the sheet can't be read, the list in the page above stays as it is. */
+(function () {
+  var SHEET_ID = '';
+  if (!SHEET_ID || !window.fetch) return;
+  function parseCSV(text) {
+    var rows = [], row = [], cell = '', quoted = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (quoted) {
+        if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+        else if (c === '"') quoted = false;
+        else cell += c;
+      } else if (c === '"') quoted = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+      else if (c !== '\r') cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  function span(cls, text) {
+    var el = document.createElement('span');
+    el.className = cls;
+    if (text) el.textContent = text; else el.setAttribute('aria-hidden', 'true');
+    return el;
+  }
+  fetch('https://docs.google.com/spreadsheets/d/' + encodeURIComponent(SHEET_ID) + '/gviz/tq?tqx=out:csv&headers=1')
+    .then(function (res) { if (!res.ok) throw new Error(res.status); return res.text(); })
+    .then(function (text) {
+      if (/^\s*</.test(text)) return;
+      var items = parseCSV(text).slice(1).map(function (r) {
+        return { title: (r[0] || '').trim(), venue: (r[1] || '').trim(), link: (r[2] || '').trim() };
+      }).filter(function (s) { return s.title; });
+      if (!items.length) return;
+      var frag = document.createDocumentFragment();
+      items.forEach(function (s) {
+        var li = document.createElement('li'), box;
+        if (/^https?:\/\//i.test(s.link)) { box = document.createElement('a'); box.href = s.link; }
+        else { box = document.createElement('div'); box.className = 'nolink'; }
+        box.appendChild(span('t', s.title));
+        if (s.venue) { box.appendChild(span('dots')); box.appendChild(span('v', s.venue)); }
+        li.appendChild(box); frag.appendChild(li);
+      });
+      document.getElementById('story-list').replaceChildren(frag);
+    })
+    .catch(function () {});
+})();
+</script>
 
 </body>
 </html>
